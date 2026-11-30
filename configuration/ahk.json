@@ -1,0 +1,131 @@
+{
+  "project_name": "ahk",
+  "output_dir": "ahk_output_path",
+  "epoch_folder": "ahk_input_path",
+  "tiling": {
+    "enabled": true,
+    "tile_size": 40.0,
+    "chunk_size": 10000000,
+    "max_open_tile_files": 64,
+    "keep_tiles": false
+  },
+  "masks": {
+    "stable_area_mask": {
+      "use": false,
+      "path": "stable_areas_path.laz",
+      "settings": {
+        "voxel_size": 0.10
+      },
+      "recompute": false
+    },
+    "unstable_area_mask": {
+      "use": false,
+      "path": "",
+      "settings": {
+        "voxel_size": 0.10
+      },
+      "recompute": false
+    }
+  },
+  "subsample_merged_epochs": {
+    "subsample": true,
+    "settings": {
+      "voxel_size": 0.05,
+      "subsampling_method": "closest_to_centroids"
+    },
+    "tiling": {
+      "enabled": true
+    },
+    "recompute": false
+  },
+  "register_epochs": {
+    "pairing": {
+      "fixed": true,
+      "reference_epoch_index": 3
+    },
+    "registration_stages": {
+      "coarse_stable_area": {
+        "method": "icp_with_stable_areas",
+        "settings": {
+          "core_point_spacing": 0.5,
+          "normal_radius": 2.0,
+          "initial_distance_threshold": 5.5,
+          "level_of_detection": 0.05,
+          "reference_supervoxel_resolution": 5.0,
+          "supervoxel_resolution": 5.0,
+          "min_svp_num": 10
+        },
+        "tiling": {
+          "enabled": false
+        },
+        "recompute": false
+      },
+      "fine_stable_area": {
+        "method": "icp_with_stable_areas",
+        "mask": {
+          "use": true,
+          "settings": {
+            "voxel_size": 1.0,
+            "buffer_size": 2
+          }
+        },
+        "settings": {
+          "core_point_spacing": 0.05,
+          "normal_radius": 0.20,
+          "initial_distance_threshold": 0.5,
+          "level_of_detection": 0.025,
+          "reference_supervoxel_resolution": 0.5,
+          "supervoxel_resolution": 0.5,
+          "min_svp_num": 10
+        },
+        "tiling": {
+          "enabled": false
+        },
+        "recompute": false
+      }
+    },
+    "registration_error": {
+      "use": true,
+      "method": "m3c2",
+      "mask": {
+        "settings": {
+          "voxel_size": 0.1,
+          "buffer_size": 1
+        }
+      },
+      "settings": {
+        "core_point_spacing": 0.05,
+        "normal_radii": [0.25],
+        "cyl_radius": 0.25,
+        "max_distance": 1.0
+      },
+      "recompute": false
+    }
+  },
+  "change_analysis": {
+    "pairing": {
+      "fixed": true,
+      "reference_epoch_index": 3
+    },
+    "change_analysis_stages": {
+      "coarse_m3c2": {
+        "method": "m3c2",
+        "settings": {
+          "core_point_spacing": 1,
+          "normal_radii": [2.0,4.0],
+          "cyl_radius": 4.0,
+          "max_distance": 50
+        },
+        "recompute": false
+      },
+      "coarse_c2c": {
+        "method": "c2c",
+        "settings": {
+          "core_point_spacing": 0.5,
+          "max_distance": 50
+        },
+        "recompute": false
+      }
+    }
+  }
+}

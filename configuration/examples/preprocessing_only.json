@@ -1,0 +1,34 @@
+{
+  "project_name": "example_preprocessing_only",
+  "output_dir": "C:\\py4dpipeline_data\\output",
+  "epoch_folder": "C:\\py4dpipeline_data\\epochs",
+  "tiling": {
+    "enabled": true,
+    "tile_size": 150.0,
+    "chunk_size": 10000000,
+    "max_open_tile_files": 64,
+    "keep_tiles": false
+  },
+  "preprocess_epochs": {
+    "subsample": {
+      "method": "subsample",
+      "settings": {
+        "voxel_size": 0.025,
+        "subsampling_method": "closest_to_centroids"
+      },
+      "tiling": {
+        "enabled": true,
+        "buffer": 0.0
+      },
+      "recompute": false
+    }
+  },
+  "subsample_merged_epochs": {
+    "subsample": true,
+    "settings": {
+      "voxel_size": 0.025,
+      "subsampling_method": "closest_to_centroids"
+    },
+    "recompute": false
+  }
+}

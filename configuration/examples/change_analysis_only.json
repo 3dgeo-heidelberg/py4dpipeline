@@ -1,0 +1,44 @@
+{
+  "project_name": "example_change_analysis_only",
+  "output_dir": "C:\\py4dpipeline_data\\output",
+  "epoch_folder": "C:\\py4dpipeline_data\\epochs",
+  "register_epochs": {
+    "pairing": {
+      "fixed": true,
+      "reference_epoch_index": 0
+    },
+    "registration_stages": {}
+  },
+  "change_analysis": {
+    "pairing": {
+      "fixed": true,
+      "reference_epoch_index": 0
+    },
+    "change_analysis_stages": {
+      "coarse": {
+        "method": "m3c2",
+        "settings": {
+          "core_point_spacing": 2.0,
+          "normal_radii": [
+            5.0
+          ],
+          "cyl_radius": 2.0,
+          "max_distance": 15.0
+        },
+        "recompute": false
+      },
+      "fine": {
+        "method": "m3c2",
+        "settings": {
+          "core_point_spacing": 0.25,
+          "normal_radii": [
+            1.0
+          ],
+          "cyl_radius": 1.0,
+          "max_distance": 15.0
+        },
+        "recompute": false
+      }
+    }
+  }
+}

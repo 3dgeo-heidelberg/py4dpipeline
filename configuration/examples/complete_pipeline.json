@@ -1,0 +1,131 @@
+{
+  "project_name": "example_complete_pipeline",
+  "output_dir": "C:\\py4dpipeline_data\\output",
+  "epoch_folder": "C:\\py4dpipeline_data\\epochs",
+  "tiling": {
+    "enabled": true,
+    "tile_size": 150.0,
+    "chunk_size": 10000000,
+    "max_open_tile_files": 64,
+    "keep_tiles": false
+  },
+  "masks": {
+    "stable_area_mask": {
+      "use": false,
+      "path": "",
+      "settings": {
+        "voxel_size": 0.1
+      },
+      "recompute": false
+    },
+    "unstable_area_mask": {
+      "use": false,
+      "path": "",
+      "settings": {
+        "voxel_size": 0.1
+      },
+      "recompute": false
+    }
+  },
+  "preprocess_epochs": {
+    "subsample": {
+      "method": "subsample",
+      "settings": {
+        "voxel_size": 0.025,
+        "subsampling_method": "closest_to_centroids"
+      },
+      "tiling": {
+        "enabled": true,
+        "buffer": 0.0
+      },
+      "recompute": false
+    }
+  },
+  "subsample_merged_epochs": {
+    "subsample": true,
+    "settings": {
+      "voxel_size": 0.025,
+      "subsampling_method": "closest_to_centroids"
+    },
+    "recompute": false
+  },
+  "register_epochs": {
+    "pairing": {
+      "fixed": true,
+      "reference_epoch_index": 0
+    },
+    "registration_stages": {
+      "coarse": {
+        "method": "icp_with_stable_areas",
+        "settings": {
+          "core_point_spacing": 2.0,
+          "normal_radius": 10.0,
+          "initial_distance_threshold": 0.5,
+          "level_of_detection": 0.1,
+          "reference_supervoxel_resolution": 12.0,
+          "supervoxel_resolution": 12.0,
+          "min_svp_num": 10
+        },
+        "recompute": false
+      },
+      "fine": {
+        "method": "icp_with_stable_areas",
+        "settings": {
+          "core_point_spacing": 0.25,
+          "normal_radius": 1.0,
+          "initial_distance_threshold": 0.25,
+          "level_of_detection": 0.025,
+          "reference_supervoxel_resolution": 5.0,
+          "supervoxel_resolution": 5.0,
+          "min_svp_num": 10
+        },
+        "recompute": false
+      }
+    },
+    "registration_error": {
+      "use": false,
+      "method": "m3c2",
+      "settings": {
+        "core_point_spacing": 1.0,
+        "normal_radii": [
+          2.0
+        ],
+        "cyl_radius": 2.0,
+        "max_distance": 20.0
+      },
+      "recompute": false
+    }
+  },
+  "change_analysis": {
+    "pairing": {
+      "fixed": true,
+      "reference_epoch_index": 0
+    },
+    "change_analysis_stages": {
+      "coarse": {
+        "method": "m3c2",
+        "settings": {
+          "core_point_spacing": 2.0,
+          "normal_radii": [
+            5.0
+          ],
+          "cyl_radius": 2.0,
+          "max_distance": 15.0
+        },
+        "recompute": false
+      },
+      "fine": {
+        "method": "m3c2",
+        "settings": {
+          "core_point_spacing": 0.25,
+          "normal_radii": [
+            1.0
+          ],
+          "cyl_radius": 1.0,
+          "max_distance": 15.0
+        },
+        "recompute": false
+      }
+    }
+  }
+}

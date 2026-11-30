@@ -1,0 +1,99 @@
+{
+  "project_name": "pipeline_grossglockner",
+  "output_dir": "glockner_output_path",
+  "epoch_folder": "glockner_input_path",
+  "tiling": {
+    "enabled": true,
+    "tile_size": 40.0,
+    "chunk_size": 10000000,
+    "max_open_tile_files": 64,
+    "keep_tiles": false
+  },
+  "masks": {
+    "stable_area_mask": {
+      "use": false,
+      "path": "",
+      "settings": {
+        "voxel_size": 0.05
+      },
+      "recompute": false
+    },
+    "unstable_area_mask": {
+      "use": false,
+      "path": "",
+      "settings": {
+        "voxel_size": 0.10
+      },
+      "recompute": false
+    }
+  },
+  "subsample_merged_epochs": {
+    "subsample": true,
+    "settings": {
+      "voxel_size": 0.05,
+      "subsampling_method": "closest_to_centroids"
+    },
+    "tiling": {
+      "enabled": true
+    },
+    "recompute": false
+  },
+  "register_epochs": {
+    "pairing": {
+      "fixed": true,
+      "reference_epoch_index": 0
+    },
+    "registration_stages": {
+      "stable_area": {
+        "method": "icp_with_stable_areas",
+        "settings": {
+          "core_point_spacing": 0.1,
+          "normal_radius": 0.4,
+          "initial_distance_threshold": 5.5,
+          "level_of_detection": 0.05,
+          "reference_supervoxel_resolution": 1.0,
+          "supervoxel_resolution": 1.0,
+          "min_svp_num": 10
+        },
+        "tiling": {
+          "enabled": false
+        },
+        "recompute": false
+      }
+    },
+    "registration_error": {
+      "use": false,
+      "method": "m3c2",
+      "settings": {
+        "core_point_spacing": 1.0,
+        "normal_radii": [2.0],
+        "cyl_radius": 2.0,
+        "max_distance": 20.0
+      },
+      "recompute": false
+    }
+  },
+  "change_analysis": {
+    "pairing": {
+      "fixed": false,
+      "reference_epoch_index": 0
+    },
+    "change_analysis_stages": {
+      "coarseC2C": {
+        "method": "c2c",
+        "settings": {
+          "core_point_spacing": 2.0,
+          "max_distance": 50
+        },
+        "recompute": false
+      },
+      "coarseDeltaVapc": {
+        "method": "occupancy",
+        "settings": {
+          "voxel_size": 2.0
+        },
+        "recompute": false
+      }
+    }
+  }
+}

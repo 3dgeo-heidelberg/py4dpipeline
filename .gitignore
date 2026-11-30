@@ -1,0 +1,15 @@
+# Local point-cloud data
+*.las
+*.laz
+
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+
+# Runtime logs and generated pipeline state/output
+*.log
+output/
+pipeline_state.json
+
+# Local editor settings
+.vscode/
